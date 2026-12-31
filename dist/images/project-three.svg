@@ -1,21 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" fill="none">
-  <rect width="720" height="480" rx="18" fill="#e8e9e2"/>
-  <rect x="74" y="42" width="572" height="396" rx="16" fill="#f9f7f1"/>
-  <rect x="74" y="42" width="572" height="52" rx="16" fill="#f0eee7"/>
-  <circle cx="104" cy="68" r="6" fill="#c98062"/><circle cx="124" cy="68" r="6" fill="#d8b66c"/><circle cx="144" cy="68" r="6" fill="#91a48d"/>
-  <rect x="105" y="128" width="250" height="12" rx="6" fill="#344b43"/>
-  <rect x="105" y="153" width="190" height="8" rx="4" fill="#a9b0a5"/>
-  <rect x="105" y="190" width="240" height="204" rx="12" fill="#e8e3d8"/>
-  <path d="M129 345c40-29 67-63 102-51 35 12 60 6 91-54" stroke="#c98062" stroke-linecap="round" stroke-width="8"/>
-  <circle cx="322" cy="240" r="8" fill="#344b43"/>
-  <rect x="385" y="128" width="226" height="124" rx="12" fill="#e1e8df"/>
-  <rect x="410" y="153" width="114" height="9" rx="4.5" fill="#405649"/>
-  <rect x="410" y="175" width="170" height="7" rx="3.5" fill="#a2b0a2"/>
-  <rect x="410" y="194" width="132" height="7" rx="3.5" fill="#a2b0a2"/>
-  <path d="M411 226h173" stroke="#c4d0c3" stroke-width="2"/>
-  <rect x="385" y="274" width="226" height="120" rx="12" fill="#eee3d7"/>
-  <circle cx="429" cy="321" r="22" fill="#d28b62"/>
-  <rect x="466" y="307" width="118" height="8" rx="4" fill="#725d50"/>
-  <rect x="466" y="326" width="90" height="7" rx="3.5" fill="#c0aa97"/>
-  <rect x="411" y="363" width="174" height="8" rx="4" fill="#d5c4b2"/>
+  <rect width="720" height="480" rx="14" fill="#f0eaec"/>
+  <rect x="42" y="38" width="636" height="404" rx="12" fill="#faf9f7"/>
+  <rect x="42" y="38" width="636" height="54" rx="12" fill="#302d31"/>
+  <text x="70" y="72" fill="#faf9f7" font-family="Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="1">CHAKRA BIR / IoT</text>
+  <circle cx="635" cy="65" r="8" fill="#994457"/>
+  <rect x="68" y="118" width="356" height="294" rx="8" fill="#f3f0ef"/>
+  <rect x="89" y="139" width="314" height="208" rx="4" fill="#e9e3e4"/>
+  <path d="M111 163h270v160H111z" stroke="#c4aab1" stroke-width="3"/>
+  <path d="M111 243h270" stroke="#c4aab1" stroke-width="3"/>
+  <circle cx="246" cy="243" r="29" stroke="#c4aab1" stroke-width="3"/>
+  <circle cx="381" cy="243" r="35" stroke="#994457" stroke-width="3"/>
+  <path d="M289 292c12-29 24-38 38-29 9 6 12 19 12 38v22h-68v-16z" fill="#302d31"/>
+  <circle cx="320" cy="252" r="10" fill="#994457"/>
+  <path d="M320 262v35m-20-25 20 10 20-12m-30 27-13 18m27-18 14 18" stroke="#302d31" stroke-linecap="round" stroke-width="5"/>
+  <circle cx="257" cy="258" r="5" fill="#994457"/>
+  <rect x="89" y="365" width="120" height="7" rx="3.5" fill="#a79da0"/>
+  <rect x="89" y="383" width="179" height="7" rx="3.5" fill="#d0c8ca"/>
+  <rect x="444" y="118" width="208" height="140" rx="8" fill="#302d31"/>
+  <text x="465" y="149" fill="#e3d9dc" font-family="Arial,sans-serif" font-size="10" letter-spacing="1">SYSTEM STATUS</text>
+  <circle cx="473" cy="181" r="5" fill="#d3919e"/>
+  <rect x="489" y="178" width="96" height="6" rx="3" fill="#f4edef"/>
+  <circle cx="473" cy="205" r="5" fill="#a7999e"/>
+  <rect x="489" y="202" width="72" height="6" rx="3" fill="#a7999e"/>
+  <path d="M465 229h164" stroke="#50494d"/>
+  <rect x="444" y="273" width="208" height="139" rx="8" fill="#f0eaec"/>
+  <text x="465" y="304" fill="#777276" font-family="Arial,sans-serif" font-size="10" letter-spacing="1">PROJECT NOTES</text>
+  <rect x="465" y="326" width="151" height="7" rx="3.5" fill="#82787c"/>
+  <rect x="465" y="345" width="126" height="7" rx="3.5" fill="#b9afb2"/>
+  <rect x="465" y="364" width="164" height="7" rx="3.5" fill="#b9afb2"/>
+  <rect x="465" y="385" width="86" height="6" rx="3" fill="#994457"/>
 </svg>

@@ -2,6 +2,8 @@ export type Project = {
   number: string
   name: string
   description: string
+  contribution: string
+  outcome: string
   image: string
   imageAlt: string
   category: string
@@ -18,6 +20,7 @@ export type Portfolio = {
   location: string
   availability: string
   profileImage: string
+  profileImageAlt: string
   email: string
   formEndpoint: string
   about: string[]
@@ -40,89 +43,102 @@ export type Portfolio = {
 }
 
 export const portfolio: Portfolio = {
-  name: 'Your Name',
-  initials: 'YN',
-  headline: 'Your professional headline goes here.',
+  name: 'Pujan',
+  initials: 'P',
+  headline: 'Computing Student | Aspiring Software Developer',
   introduction:
-    'A short introduction about the work you do, the people you do it for, and what makes your approach yours.',
-  location: 'Your City, Country',
-  availability: 'Available for select opportunities',
+    'A computing student exploring how software, data, and connected technology can solve practical problems.',
+  location: 'Informatics College Pokhara',
+  availability: 'BSc (Hons) Computing',
   profileImage: '/images/portrait-placeholder.svg',
+  profileImageAlt: 'Editable profile image placeholder for Pujan',
   email: '',
   formEndpoint: '',
   about: [
-    'A little more about your professional background: the experience you bring, the challenges you enjoy, and the perspective you have developed along the way.',
-    'Share what matters to you in your work and the kind of people or teams you enjoy collaborating with. Keep it personal, specific, and unmistakably yours.',
+    'I’m pursuing a BSc (Hons) in Computing at Informatics College Pokhara. My studies and practical projects are helping me build a foundation in software development and problem-solving.',
+    'I’m interested in programming, web technologies, databases, and emerging technologies. I’m keen to keep learning, grow my technical skills, and work towards a career in the IT industry.',
   ],
   skills: [
-    { category: 'Your discipline', items: ['Add a skill', 'Add a skill', 'Add a skill'] },
-    { category: 'Tools & technology', items: ['Add a tool', 'Add a tool', 'Add a tool'] },
-    { category: 'How you work', items: ['Add a strength', 'Add a strength', 'Add a strength'] },
+    { category: 'Programming languages', items: ['Add languages used'] },
+    { category: 'Web development', items: ['Add confirmed technologies'] },
+    { category: 'Database technologies', items: ['Add databases used'] },
+    { category: 'Software development', items: ['Add methods or concepts'] },
+    { category: 'Tools & technologies', items: ['Add tools used'] },
+    { category: 'IoT & emerging technologies', items: ['Add relevant experience'] },
   ],
   projects: [
     {
       number: '01',
-      name: 'Project name',
-      description: 'Replace this with the challenge, your contribution, and the outcome.',
+      name: 'Hardware Inventory Management System',
+      description:
+        'An academic project category. Add a verified overview of the inventory workflow and the problem it addresses.',
+      contribution:
+        'Describe your confirmed responsibilities. For group work, distinguish your own contribution from the team’s.',
+      outcome: 'Add a verified result, demonstration, or key learning.',
       image: '/images/project-one.svg',
-      imageAlt: 'Illustrated project preview placeholder',
-      category: 'Category · Year',
-      technologies: ['Add technologies'],
+      imageAlt: 'Illustrative inventory dashboard placeholder, not a project screenshot',
+      category: 'Academic project · details to confirm',
+      technologies: ['Add confirmed technologies'],
       githubUrl: '',
       liveUrl: '',
     },
     {
       number: '02',
-      name: 'Project name',
-      description: 'A concise account of what you made, who it helped, and why it mattered.',
+      name: 'Advanced Bus Route Management Application',
+      description:
+        'An academic project category. Add a verified summary of its route-management features and intended users.',
+      contribution:
+        'Describe your confirmed responsibilities. For group work, distinguish your own contribution from the team’s.',
+      outcome: 'Add a verified result, demonstration, or key learning.',
       image: '/images/project-two.svg',
-      imageAlt: 'Illustrated project preview placeholder',
-      category: 'Category · Year',
-      technologies: ['Add technologies'],
+      imageAlt: 'Illustrative bus route interface placeholder, not a project screenshot',
+      category: 'Academic project · details to confirm',
+      technologies: ['Add confirmed technologies'],
       githubUrl: '',
       liveUrl: '',
     },
     {
       number: '03',
-      name: 'Project name',
-      description: 'Highlight your role and a meaningful result from another piece of work.',
+      name: 'Chakra Bir — Robotic Goalkeeper IoT Project',
+      description:
+        'An IoT project category. Add a verified overview of the robotic goalkeeper and its confirmed hardware and software context.',
+      contribution:
+        'Describe your confirmed responsibilities. For group work, distinguish your own contribution from the team’s.',
+      outcome: 'Add a verified result, demonstration, or key learning.',
       image: '/images/project-three.svg',
-      imageAlt: 'Illustrated project preview placeholder',
-      category: 'Category · Year',
-      technologies: ['Add technologies'],
+      imageAlt: 'Illustrative robotics project placeholder, not a project photograph',
+      category: 'IoT project · details to confirm',
+      technologies: ['Add confirmed technologies'],
       githubUrl: '',
       liveUrl: '',
     },
   ],
   experience: [
     {
-      role: 'Your role or title',
-      organization: 'Company or organization',
-      period: 'Year – Present',
-      description: 'Add a sentence about your contribution, focus, or most meaningful result.',
-    },
-    {
-      role: 'Previous role or title',
-      organization: 'Company or organization',
-      period: 'Year – Year',
-      description: 'Add a sentence that gives context to this experience and your impact.',
+      role: 'Internship experience (if applicable)',
+      organization: 'Add confirmed organization',
+      period: 'Add confirmed dates',
+      description:
+        'Add verified responsibilities and skills developed, or remove this entry if there is no internship to include.',
     },
   ],
   education: [
     {
-      qualification: 'Degree or qualification',
-      institution: 'Institution name',
-      period: 'Year – Year',
-      detail: 'Optional focus, distinction, or relevant detail.',
+      qualification: 'BSc (Hons) Computing',
+      institution: 'Informatics College Pokhara',
+      period: 'Add confirmed study dates',
+      detail: 'Add verified academic details or a relevant area of study.',
     },
   ],
   achievements: [
-    { title: 'Certification or achievement', organization: 'Issuing organization', year: 'Year' },
-    { title: 'Certification or achievement', organization: 'Issuing organization', year: 'Year' },
+    {
+      title: 'Add a verified achievement, certification, workshop, or training',
+      organization: 'Add issuing organization',
+      year: 'Add year',
+    },
   ],
   socials: [
-    { label: 'LinkedIn', url: '' },
     { label: 'GitHub', url: '' },
-    { label: 'Dribbble', url: '' },
+    { label: 'LinkedIn', url: '' },
   ],
 }

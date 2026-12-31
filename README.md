@@ -1,6 +1,8 @@
-# Personal portfolio
+# Pujan — Portfolio
 
-A responsive portfolio website built with React, TypeScript, and Vite. Personal details live in one file so the starter can be adapted without digging through the UI.
+A responsive personal portfolio built with React, TypeScript, and Vite. Personal content is managed in one place: `src/data/portfolio.ts`.
+
+The supplied education and project categories are included. Internship details, study dates, skill lists, project contributions, technology stacks, achievements, contact information, and profile URLs remain editable placeholders until confirmed. The portfolio uses locally authored SVG illustrations as project-preview placeholders, not AI-generated images or claims of actual project screenshots.
 
 ## Requirements
 
@@ -16,12 +18,13 @@ npm run dev
 
 ## Personalize before publishing
 
-1. Update `src/data/portfolio.ts` with your name, headline, biography, skills, experience, education, and achievements.
-2. Replace the sample project names, copy, technology lists, and image paths with your own work. Add GitHub and live-demo URLs where available; empty URLs are intentionally not rendered as broken links.
-3. Add your real profile photo at `public/images/portrait-placeholder.svg` (or change `profileImage` to point to another local image).
-4. Set your email address and, if desired, a Formspree-compatible form endpoint in `src/data/portfolio.ts`. The form submits to a configured endpoint; without one it opens a prefilled email in the visitor's mail app when an email is configured. It reports a clear setup message until either option is ready.
-5. Replace `yourdomain.com` in `index.html`, `public/robots.txt`, and `public/sitemap.xml` with your custom domain.
-6. Replace the starter favicon and social-preview image with your own brand assets.
+1. Replace the profile image at `public/images/portrait-placeholder.svg` with Pujan's chosen photo and update `profileImage` and `profileImageAlt` in `src/data/portfolio.ts`.
+2. Add only verified languages, tools, technologies, study dates, internships, achievements, and project contributions to `src/data/portfolio.ts`. For group work, distinguish Pujan's confirmed contribution from the team's work.
+3. Replace project preview illustrations with real screenshots only when available. Add verified technology lists, GitHub repositories, and live-demo URLs; empty links are intentionally omitted.
+4. Add Pujan's email in `email` or configure a Formspree-compatible `formEndpoint` in `src/data/portfolio.ts`. Without either, the form displays a setup message instead of claiming delivery.
+5. Add Pujan's GitHub and LinkedIn URLs to the `socials` array. Blank profile links are not rendered.
+6. Replace `yourdomain.com` in `index.html`, `public/robots.txt`, and `public/sitemap.xml` with the custom domain.
+7. Replace the favicon and social-preview image with Pujan's preferred brand assets.
 
 ## Build and preview
 
@@ -34,12 +37,8 @@ The optimized static site is written to `dist/`.
 
 ## Deploy
 
-**Vercel:** Import the project, use `npm run build` as the build command, and `dist` as the output directory. Vite is detected automatically.
+**Vercel:** Use `npm run build` as the build command and `dist` as the output directory.
 
-**Netlify:** Import the project and use the included `netlify.toml` build and publish settings. HTTPS is provisioned automatically after attaching a custom domain.
+**Netlify:** Use the included `netlify.toml` build and publish settings.
 
-Both platforms support custom domains and automatic HTTPS. Update the domain-related metadata and sitemap above after configuring the domain in your hosting dashboard.
-
-## Contact form
-
-Set `formEndpoint` to the form endpoint from your chosen Formspree-compatible service for direct submissions. The form does not pretend that an unconfigured submission succeeded. Alternatively, set `email` to enable the visitor's default email application as a fallback.
+Both platforms support custom domains and automatic HTTPS. Add the domain in the hosting dashboard, then update the canonical URL, Open Graph URL, sitemap, and robots file.

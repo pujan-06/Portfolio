@@ -1,31 +1,50 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Icon } from './components/Icons'
-import { portfolio } from './data/portfolio'
+import { portfolio, type Project } from './data/portfolio'
 
 type Theme = 'light' | 'dark'
 type FormState = { kind: 'idle' | 'success' | 'error'; message: string }
 
+function getInitialTheme(): Theme {
+  try {
+    return window.localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light'
+  } catch (error) {
+    console.warn('Could not read the saved portfolio theme.', error)
+    return 'light'
+  }
+}
+
 const navigation = [
   { label: 'About', href: '#about' },
-  { label: 'Work', href: '#work' },
+  { label: 'Projects', href: '#work' },
   { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },
 ]
 
 function App() {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const savedTheme = window.localStorage.getItem('portfolio-theme')
-    return savedTheme === 'dark' ? 'dark' : 'light'
-  })
+  const [theme, setTheme] = useState<Theme>(getInitialTheme)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeProject, setActiveProject] = useState<Project | null>(null)
   const [formState, setFormState] = useState<FormState>({ kind: 'idle', message: '' })
   const [submitting, setSubmitting] = useState(false)
   const pageRef = useRef<HTMLElement>(null)
+  const projectDialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    window.localStorage.setItem('portfolio-theme', theme)
+    try {
+      window.localStorage.setItem('portfolio-theme', theme)
+    } catch (error) {
+      console.warn('Could not save the portfolio theme preference.', error)
+    }
   }, [theme])
+
+  useEffect(() => {
+    const dialog = projectDialogRef.current
+    if (!dialog) return
+    if (activeProject && !dialog.open) dialog.showModal()
+    if (!activeProject && dialog.open) dialog.close()
+  }, [activeProject])
 
   useEffect(() => {
     const revealElements = document.querySelectorAll<HTMLElement>('.reveal')
@@ -95,7 +114,9 @@ function App() {
       console.error('Contact form submission failed.', error)
       setFormState({
         kind: 'error',
-        message: 'Your message could not be sent. Please try again or use the email link instead.',
+        message: portfolio.email
+          ? 'Your message could not be sent. Please try again or use the email link instead.'
+          : 'Your message could not be sent. Please try again later.',
       })
     } finally {
       setSubmitting(false)
@@ -145,11 +166,11 @@ function App() {
       <main ref={pageRef} id="main-content">
         <section className="hero section-shell" id="home" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow"><span className="eyebrow-line" /> Portfolio / 2026</p>
+            <p className="eyebrow"><span className="eyebrow-line" /> Hello, I’m {portfolio.name}</p>
             <h1 id="hero-title">
-              Making good
+              Ideas become
               <br />
-              things <span className="serif-accent">matter.</span>
+              <span className="serif-accent">software.</span>
             </h1>
             <div className="hero-intro">
               <span className="intro-rule" />
@@ -160,11 +181,18 @@ function App() {
             </div>
             <div className="hero-actions">
               <a className="button button-primary" href="#work">
-                Explore my work <Icon name="arrow" />
+                View projects <Icon name="arrow" />
               </a>
               <a className="text-link" href="#contact">
-                Get in touch <Icon name="arrow-up-right" />
+                Contact me <Icon name="arrow-up-right" />
               </a>
+            </div>
+            <div className="hero-socials" aria-label="Social profiles">
+              {portfolio.socials.map((social) => (
+                social.url
+                  ? <a key={social.label} href={social.url} target="_blank" rel="noreferrer">{social.label} <Icon name="arrow-up-right" /></a>
+                  : <span className="social-placeholder" key={social.label}>{social.label} · add URL</span>
+              ))}
             </div>
             <div className="hero-meta">
               <span><span className="availability-dot" /> {portfolio.availability}</span>
@@ -173,17 +201,17 @@ function App() {
           </div>
           <div className="hero-visual">
             <div className="portrait-frame">
-              <img src={portfolio.profileImage} alt={`Portrait of ${portfolio.name}`} />
+              <img src={portfolio.profileImage} alt={portfolio.profileImageAlt} />
               <div className="portrait-caption">
-                <span>Thoughtful by nature.</span>
+                <span>Replace with your profile photo.</span>
                 <Icon name="spark" />
               </div>
             </div>
             <div className="floating-note">
               <span className="floating-note-number">01</span>
-              <span>Curiosity, craft<br />& a little courage.</span>
+              <span>Your approach,<br />in a few words.</span>
             </div>
-            <span className="visual-coordinate">51°30' N&nbsp; 0°07' W</span>
+            <span className="visual-coordinate">YOUR CITY · TIME ZONE</span>
           </div>
           <a className="scroll-cue" href="#about" aria-label="Scroll to about section">
             <span />
@@ -194,24 +222,24 @@ function App() {
         <section className="about section-shell section-pad" id="about" aria-labelledby="about-title">
           <div className="section-heading reveal">
             <p className="eyebrow"><span className="eyebrow-line" /> A little introduction</p>
-            <h2 id="about-title">Good work starts<br />with <span className="serif-accent">good questions.</span></h2>
+            <h2 id="about-title">Learning today.<br /><span className="serif-accent">Building for tomorrow.</span></h2>
           </div>
           <div className="about-content reveal">
             <div className="about-copy">
               {portfolio.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              <a className="text-link" href="#experience">A little more about me <Icon name="arrow" /></a>
+              <a className="text-link" href="#experience">My academic journey <Icon name="arrow" /></a>
             </div>
             <div className="about-aside">
               <span className="aside-mark">“</span>
-              <p>Thoughtful work.<br />Made to make a difference.</p>
-              <span className="aside-caption">THE WAY I LIKE TO WORK</span>
+              <p>Curiosity today.<br />Progress over time.</p>
+              <span className="aside-caption">A STUDENT’S PRACTICE</span>
             </div>
           </div>
           <div className="skills-grid reveal" aria-label="Skills">
             {portfolio.skills.map((group) => (
               <div className="skill-group" key={group.category}>
                 <h3>{group.category}</h3>
-                  <ul>{group.items.map((skill, index) => <li key={`${skill}-${index}`}>{skill}</li>)}</ul>
+                <ul>{group.items.map((skill, index) => <li key={`${skill}-${index}`}>{skill}</li>)}</ul>
               </div>
             ))}
           </div>
@@ -221,23 +249,24 @@ function App() {
           <div className="section-shell">
             <div className="section-topline reveal">
               <div className="section-heading">
-                <p className="eyebrow"><span className="eyebrow-line" /> A few good things</p>
-                <h2 id="work-title">Selected <span className="serif-accent">work.</span></h2>
+                <p className="eyebrow"><span className="eyebrow-line" /> Learning through practice</p>
+                <h2 id="work-title">Academic <span className="serif-accent">projects.</span></h2>
               </div>
-              <p className="section-summary">A selection of projects, experiments, and ideas brought to life with intention.</p>
+              <p className="section-summary">Project previews are illustrative placeholders. Verified summaries, individual contributions, and technology stacks can be added as details are confirmed.</p>
             </div>
             <div className="project-grid">
               {portfolio.projects.map((project) => (
                 <article className="project-card reveal" key={project.number}>
-                  <a
+                  <button
                     className="project-image-link"
-                    href={project.liveUrl || '#contact'}
-                    aria-label={`${project.liveUrl ? 'View' : 'Ask about'} ${project.name}`}
+                    type="button"
+                    onClick={() => setActiveProject(project)}
+                    aria-label={`View details for ${project.name}`}
                   >
                     <img className="project-image" src={project.image} alt={project.imageAlt} loading="lazy" />
                     <span className="project-number">{project.number}</span>
                     <span className="project-image-arrow"><Icon name="arrow-up-right" /></span>
-                  </a>
+                  </button>
                   <div className="project-info">
                     <div className="project-title-row">
                       <h3>{project.name}</h3>
@@ -246,9 +275,12 @@ function App() {
                     <p>{project.description}</p>
                     <div className="project-footer">
                       <ul className="tag-list">
-                        {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+                        {project.technologies.map((technology, index) => <li key={`${technology}-${index}`}>{technology}</li>)}
                       </ul>
                       <div className="project-links">
+                        <button className="project-details-button" type="button" onClick={() => setActiveProject(project)}>
+                          Project details <Icon name="arrow-up-right" />
+                        </button>
                         {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noreferrer">GitHub <Icon name="arrow-up-right" /></a>}
                         {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Live <Icon name="arrow-up-right" /></a>}
                       </div>
@@ -257,7 +289,7 @@ function App() {
                 </article>
               ))}
             </div>
-            <p className="work-note reveal">Have a project in mind? <a href="#contact">Let’s make it happen <Icon name="arrow-up-right" /></a></p>
+            <p className="work-note reveal">Add screenshots, repository URLs, and demos when available. <a href="#contact">Contact me <Icon name="arrow-up-right" /></a></p>
           </div>
         </section>
 
@@ -267,7 +299,7 @@ function App() {
               <p className="eyebrow"><span className="eyebrow-line" /> The path so far</p>
               <h2 id="experience-title">Experience &<br /><span className="serif-accent">education.</span></h2>
             </div>
-            <p className="section-summary">A few chapters that have shaped how I think, work, and show up.</p>
+            <p className="section-summary">Education details and any verified internship experience can be updated here without assuming dates or responsibilities.</p>
           </div>
           <div className="resume-grid reveal">
             <div className="resume-column">
@@ -304,13 +336,13 @@ function App() {
             </div>
           </div>
           <div className="achievements reveal">
-            <p className="column-label">A few proud moments</p>
+            <p className="column-label">Achievements & certifications</p>
             <div className="achievement-list">
               {portfolio.achievements.map((item, index) => (
                 <div className="achievement" key={`${item.title}-${item.year}-${index}`}>
                   <span>{item.year}</span>
                   <div><h4>{item.title}</h4><p>{item.organization}</p></div>
-                  <Icon name="arrow-up-right" />
+                  <Icon name="spark" />
                 </div>
               ))}
             </div>
@@ -321,8 +353,8 @@ function App() {
           <div className="section-shell contact-grid">
             <div className="contact-copy reveal">
               <p className="eyebrow"><span className="eyebrow-line" /> A good place to start</p>
-              <h2 id="contact-title">Have a good<br /><span className="serif-accent">feeling?</span></h2>
-              <p className="contact-intro">If something here sparked an idea, or you simply want to say hello, my inbox is open.</p>
+              <h2 id="contact-title">Let’s start a<br /><span className="serif-accent">conversation.</span></h2>
+              <p className="contact-intro">For project discussions, opportunities, or a friendly hello, use the form or find me on a configured social profile.</p>
               {portfolio.email && (
                 <a className="contact-email" href={`mailto:${portfolio.email}`}>
                   {portfolio.email} <Icon name="arrow-up-right" />
@@ -334,6 +366,9 @@ function App() {
                     {social.label} <Icon name="arrow-up-right" />
                   </a>
                 ))}
+                {!portfolio.socials.some((social) => social.url) && (
+                  <p className="social-setup-note">Add GitHub and LinkedIn profile URLs in the portfolio data to show social links here.</p>
+                )}
               </div>
             </div>
             <form className="contact-form reveal" onSubmit={handleContactSubmit}>
@@ -363,6 +398,61 @@ function App() {
             </form>
           </div>
         </section>
+
+        <dialog
+          className="project-dialog"
+          ref={projectDialogRef}
+          aria-labelledby="project-dialog-title"
+          onClose={() => setActiveProject(null)}
+          onCancel={(event) => {
+            event.preventDefault()
+            setActiveProject(null)
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') setActiveProject(null)
+          }}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) event.currentTarget.close()
+          }}
+        >
+          {activeProject && (
+            <div className="project-dialog-content">
+              <button
+                className="project-dialog-close icon-button"
+                type="button"
+                aria-label="Close project details"
+                onClick={() => projectDialogRef.current?.close()}
+              >
+                <Icon name="close" />
+              </button>
+              <img className="project-dialog-image" src={activeProject.image} alt={activeProject.imageAlt} />
+              <p className="eyebrow"><span className="eyebrow-line" /> {activeProject.category}</p>
+              <h2 id="project-dialog-title">{activeProject.name}</h2>
+              <p className="project-dialog-description">{activeProject.description}</p>
+              <div className="project-detail-grid">
+                <section>
+                  <h3>Your contribution</h3>
+                  <p>{activeProject.contribution}</p>
+                </section>
+                <section>
+                  <h3>Outcome & learning</h3>
+                  <p>{activeProject.outcome}</p>
+                </section>
+              </div>
+              <div className="project-dialog-footer">
+                <ul className="tag-list">
+                  {activeProject.technologies.map((technology, index) => (
+                    <li key={`${technology}-${index}`}>{technology}</li>
+                  ))}
+                </ul>
+                <div className="project-links">
+                  {activeProject.githubUrl && <a href={activeProject.githubUrl} target="_blank" rel="noreferrer">GitHub <Icon name="arrow-up-right" /></a>}
+                  {activeProject.liveUrl && <a href={activeProject.liveUrl} target="_blank" rel="noreferrer">Live demo <Icon name="arrow-up-right" /></a>}
+                </div>
+              </div>
+            </div>
+          )}
+        </dialog>
       </main>
 
       <footer className="site-footer">

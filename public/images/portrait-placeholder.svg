@@ -1,23 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 680" fill="none">
-  <defs>
-    <linearGradient id="paper" x1="42" x2="558" y1="38" y2="640" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#e9e4da"/>
-      <stop offset="1" stop-color="#d8d4c9"/>
-    </linearGradient>
-    <linearGradient id="coat" x1="196" x2="407" y1="428" y2="665" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#344b43"/>
-      <stop offset="1" stop-color="#24352f"/>
-    </linearGradient>
-  </defs>
-  <rect width="600" height="680" rx="16" fill="url(#paper)"/>
-  <circle cx="474" cy="116" r="72" fill="#d28b62" opacity=".68"/>
-  <path d="M66 520c85-69 166-105 242-108 83-3 169 34 258 108v160H66z" fill="#c9c5b9"/>
-  <path d="M142 680c10-121 43-203 98-246 26-20 46-30 60-30 15 0 35 10 60 30 56 43 89 125 99 246z" fill="url(#coat)"/>
-  <path d="m234 433 66 94 66-94-23-34h-86z" fill="#f2eee6"/>
-  <path d="M235 245c0-74 28-111 83-111s83 37 83 111v95c0 66-38 111-83 111s-83-45-83-111z" fill="#bd876c"/>
-  <path d="M228 256c-10-80 15-148 73-170 38-14 85-4 110 24 27 30 38 78 24 142-10-24-21-44-42-57-35-21-82-9-115 17-17 13-33 29-50 44z" fill="#39322e"/>
-  <path d="M228 264c-29 17-34 66-16 92 7 10 17 15 29 15zm174 0c29 17 34 66 16 92-7 10-17 15-29 15z" fill="#b57f67"/>
-  <path d="M271 298h25m51 0h25" stroke="#403430" stroke-linecap="round" stroke-width="5"/>
-  <path d="M311 356c10 8 22 8 32 0" stroke="#784f43" stroke-linecap="round" stroke-width="4"/>
-  <path d="M300 318c-2 13-5 25-8 31 5 5 11 7 17 6" stroke="#a9715d" stroke-linecap="round" stroke-width="3"/>
+  <rect width="600" height="680" rx="16" fill="#f0eaec"/>
+  <circle cx="472" cy="132" r="86" fill="#e5d7db"/>
+  <circle cx="122" cy="512" r="94" fill="#eadde0"/>
+  <rect x="72" y="70" width="456" height="540" rx="220" stroke="#d8c5cb" stroke-width="2"/>
+  <text x="300" y="369" fill="#302d31" font-family="Georgia,serif" font-size="224" text-anchor="middle">P</text>
+  <path d="M217 424h166" stroke="#994457" stroke-width="2"/>
+  <text x="300" y="471" fill="#5f575b" font-family="Arial,sans-serif" font-size="13" letter-spacing="3" text-anchor="middle">ADD PROFILE PHOTO</text>
+  <text x="300" y="510" fill="#82787c" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" text-anchor="middle">PUJAN · COMPUTING</text>
 </svg>
